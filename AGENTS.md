@@ -90,9 +90,8 @@ Tests run with `-count=1 -race -short -covermode=atomic`. CI (GitHub Actions) ru
 
 Local development requires the Kessel network of services. The recommended approach uses Podman Compose:
 
-1. Clone and start Inventory API: `make inventory-up-relations-ready` (in the inventory-api repo)
-2. Clone and start Relations API: `make relations-api-up` (in the relations-api repo)
-3. Start KIC and dependencies: `make inventory-consumer-up` (in this repo)
+1. From the Inventory API repository, run `make inventory-up-spicedb` to start Inventory API and SpiceDB.
+2. From this repository, run `make inventory-consumer-up`.
 
 This spins up KIC (3 replicas), a test HBI PostgreSQL database, Kafka topic creation, and a Debezium Kafka Connect cluster. The compose setup uses the external `kessel` Docker network. Config is read from `development/configs/full-setup.yaml`.
 

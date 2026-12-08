@@ -15,7 +15,7 @@ consumer:
     enabled: false
 client:
   enabled: true
-  url: "inventory-api:9081"
+  url: "inventory-api:9000"
   enable-oidc-auth: false
   insecure-client: true
 log:
