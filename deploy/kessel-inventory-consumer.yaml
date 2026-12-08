@@ -14,7 +14,6 @@ objects:
       - topicName: host-inventory.hbi.hosts
       optionalDependencies:
         - kessel-inventory
-        - kessel-relations
       deployments:
         - name: service
           replicas: ${{REPLICAS}}

@@ -18,16 +18,13 @@ Example host import process using db-generator:
 for i in `ls hosts-import-*`; do PGPASSWORD=supersecurewow psql -h localhost -p 5435 -U postgres -d host-inventory -f $i; done
 ```
 
-4. Load the correct schema into Relations API
+4. From the Inventory API repository, load the schema downloaded by `make inventory-up-spicedb`.
 
-```shell
-curl -o ./schema.zed https://raw.githubusercontent.com/RedHatInsights/rbac-config/refs/heads/master/configs/stage/schemas/schema.zed
+   ```shell
+   zed schema write development/configs/schema.zed --endpoint localhost:50051 --insecure --token foobar
+   ```
 
-# make sure your targ
-zed schema write --endpoint localhost:50051 --insecure --token foobar ./schema.zed
-```
-
-5. Kick off the migration: `make run-migration-test`
+5. Back in the Inventory Consumer repository, run `make run-migration-test`.
 
 This will setup the connectors, of which the migration connector is configured to start snapshotting as soon as its configured.
 
@@ -62,7 +59,7 @@ When you're done testing, tear it all down: `make inventory-consumer-down`
 
 # Local HBI Outbox Consumer Processing Using Kafka Event
 
-This process is useful for testing the Kessel service individually and does not require any extra HBI bits. This process works by publishing a message to the HBI outbox topic which will then be captured by the Inventory Consumer and replicated down to relations.
+This process is useful for testing the Kessel service individually and does not require any extra HBI bits. This process works by publishing a message to the HBI outbox topic which will then be captured by the Inventory Consumer and replicated down to SpiceDB.
 
 To publish the messages, you will need the `kcat` cli (See [Install instructions](https://github.com/edenhill/kcat?tab=readme-ov-file#install))
 
@@ -86,11 +83,8 @@ Once sent, you can review the logs or any databases and see the replication thro
 # check Inventory Consumer logs
 podman logs development-inventory-consumer-1
 
-# check Inventory API logs for resource creation and internal consumer replication
+# check Inventory API logs for resource creation, internal consumer replication, and tuple creation events
 podman logs development-inventory-api-1
-
-# check Relations API logs for tuple creation events
-podman logs relations-api-relations-api-1
 
 # access resources in Inventory API DB
 psql -h localhost -p 5433 -d spicedb -U postgres # requires password available in Inventory API repo

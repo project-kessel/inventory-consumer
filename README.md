@@ -64,19 +64,12 @@ podman run --network kessel -d quay.io/YOUR-IMAGE-HERE:TAG start --consumer.boot
 
 #### Using Podman Compose (Recommended)
 
->[!NOTE]
->The podman compose setup is meant to replicate an ephemeral-like environment locally and requires Inventory API and Relations API to be running by default. You will need both repos cloned down in order to set everything up.
+1. From the Inventory API repository, run `make inventory-up-spicedb`. Inventory API listens on gRPC port `9000`, and SpiceDB is available at `localhost:50051`.
+2. From this repository, start the consumer, the HBI test database, Kafka topic setup, and Debezium Kafka Connect.
 
-1. In the root of your cloned Inventory API repo: `make inventory-up-relations-ready`
-
-2. In the root of your cloned Relations API reo: `make relations-api-up`
-
-3. Spin up the Kessel Inventory Consumer components
-```shell
-# Deploy KIC and related dependencies
-# This will include a test HBI database for now, Kafka Connect cluster and topic creation
-make inventory-consumer-up
-```
+   ```shell
+   make inventory-consumer-up
+   ```
 
 This will allow you to test Kessel Inventory Consumer by producing messages to any created topics that the consumer is configured to monitor (see [config file](./development/configs/full-setup.yaml)).
 
@@ -85,7 +78,7 @@ See the [Development Docs](./docs/dev-guides/) for info on specific service prov
 #### Using Ephemeral
 
 ```shell
-# Deploy Kessel Services (this will also deploy relations and inventory api)
+# Deploy Kessel Services (this will also deploy inventory api)
 bonfire deploy kessel -C kessel-inventory-consumer
 ```
 

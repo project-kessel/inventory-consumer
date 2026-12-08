@@ -61,7 +61,7 @@ type Consumer interface {
 	AssignmentLost() bool
 }
 
-// InventoryConsumer defines a Consumer with required clients and configs to call Relations API and update the Inventory DB with consistency tokens
+// InventoryConsumer defines a Consumer with required clients and configs to call Inventory API and update the Inventory DB with consistency tokens
 type InventoryConsumer struct {
 	Consumer         Consumer
 	Client           kessel.ClientProvider
